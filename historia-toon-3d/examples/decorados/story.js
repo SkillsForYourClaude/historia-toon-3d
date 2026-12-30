@@ -1,0 +1,16 @@
+// One shot per set and light: look here before staging a scene. node render.mjs ../examples/decorados sheet
+import demo from '/examples-template/story.js';
+import { crowd } from '/src/rig.js';
+const c = demo.cast, two = (a, b, pa = {}, pb = {}) => ({ nico: { at: a, pose: { expr: 'smile', turn: .3, ...pa } }, luna: { at: b, pose: { expr: 'joy', turn: -.3, R: 'wave', ...pb } } });
+export default { title: 'decorados', cast: c, shots: [
+  { id: 'corridor', set: 'corridor', len: 2, cam: { p: [.2, 1.25, 3.6], look: [0, 1.2, -4], fov: 40 }, cast: { nico: { at: [0, -.2], pose: { walk: true, expr: 'smirk' } }, a2: { at: [-1.25, -1.6], pose: { turn: .5, L: 'clasp', R: 'clasp' } }, a3: { at: [1.2, -2.6], pose: { turn: -.5 } }, a5: { at: [-1.2, 1.6], pose: { back: true } }, a4: { at: [1.0, -5.0], pose: { turn: -.4 } }, ...crowd({ n: 9, x: [-1.4, 1.5], z: [-12, -5.5], seed: 3 }) } },
+  { id: 'crowd', set: 'street', light: 'day', len: 2, cam: { p: [0, 1.4, .6], look: [0, 1.25, -5], fov: 44, blur: 5 }, cast: { nico: { at: [0, -2.9], pose: { expr: 'worried', L: 'shrug', R: 'shrug' } }, ...crowd({ n: 9, x: [-3.4, 3.4], z: [-5.2, -4], seed: 5, look: 'cam' }) } },
+  { id: 'country', set: 'country', len: 2, cam: { p: [.6, 1.25, 4.6], look: [0, 1.35, -6], fov: 40 }, cast: { nico: { at: [-.8, -1], pose: { walk: true, body: .8, turn: .6, expr: 'joy' } }, luna: { at: [.7, -1.3], pose: { walk: true, body: .8, turn: .4, expr: 'happy' } } } },
+  { id: 'country_sunset', set: 'country', light: 'sunset', len: 2, cam: { p: [-2, .9, 3.2], look: [1, 1.5, -8], fov: 42, blur: 3 }, cast: two([-.4, -.4], [.6, -.6]) },
+  { id: 'office', set: 'office', len: 2, cam: { p: [.9, 1.5, 2.6], look: [0, 1.4, -3], fov: 44 }, cast: { nico: { at: [0, -2.65], pose: { back: true } }, vecino: { at: [1.5, -.5], pose: { turn: -.5, L: 'clasp', R: 'clasp', expr: 'serious' } } } },
+  { id: 'streetNight', set: 'streetNight', len: 2, cam: { p: [1.2, 1.25, 1.6], look: [1.6, 1.6, -5], fov: 44 }, cast: two([1.2, -3.4], [2.3, -3.5]) },
+  { id: 'bedroomNight', set: 'bedroomNight', len: 2, cam: { p: [-.9, 1.3, 2.0], look: [.4, 1.0, -1], fov: 46 }, cast: { nico: { at: [-.2, -.2], pose: { R: 'phone', expr: 'worried', turn: .2 } } } },
+  { id: 'kitchen', set: 'kitchen', len: 2, cam: { p: [.3, 1.45, 2.2], look: [-.2, 1.15, -1.5], fov: 48, blur: 2 }, cast: { mama: { at: [-.3, -1.35], pose: { expr: 'proud', L: 'hip', R: 'hip' } }, vecino: { at: [.95, .8], pose: { sit: .5, turn: -.6, expr: 'bored', L: 'table', R: 'chin' } } } },
+  { id: 'street_sunset', set: 'street', light: 'sunset', len: 2, cam: { p: [-3, 1.3, 3.2], look: [1, 1.8, -5], fov: 44 }, cast: two([-1.2, -.4], [-.2, -.6], { back: true }, { back: true }) },
+  { id: 'phone', set: 'classroom', len: 2, cam: { p: [0, 1.4, .5], look: [-1, 1.2, 4], fov: 40, blur: 22, focus: .6 }, cast: {}, over: (c, t, k, G) => { G.O.phone(c, (q, w, h) => { q.fillStyle = '#efe9ff'; q.fillRect(0, 0, w, h); q.fillStyle = '#3a2a78'; q.fillRect(0, 0, w, 120); q.fillStyle = '#fff'; q.font = '700 44px Poppins'; q.fillText('Luna', 40, 78); q.fillStyle = '#ffd84a'; q.beginPath(); q.roundRect(40, 200, 300, 110, 40); q.fill(); q.fillStyle = '#1f0361'; q.fillText('¿Vienes?', 74, 270); }); } },
+] };
